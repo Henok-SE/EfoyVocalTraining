@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs - Efoy Vocal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ffcc00;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffcc00;
+        }
+        .nav-links a.active {
+            border-bottom: 2px solid #ffcc00;
+            padding-bottom: 5px;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        .breadcrumb li {
+            margin: 0 10px;
+        }
+
+        .breadcrumb a {
+            color: #ffcc00;
+            text-decoration: none;
+        }
+
+        .breadcrumb li:after {
+            content: ">";
+            margin-left: 15px;
+            color: #ccc;
+        }
+
+        .breadcrumb li:last-child:after {
+            content: "";
+        }
+
+        /* Programs Section */
+        .programs {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .program-category {
+            margin-bottom: 60px;
+        }
+
+        .program-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .program-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .program-header h2 {
+            color: #333;
+            font-size: 2.2rem;
+        }
+
+        .program-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .program-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .program-level {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ffcc00;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .program-content {
+            padding: 25px;
+        }
+
+        .program-content h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .program-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .program-meta div {
+            display: flex;
+            align-items: center;
+        }
+
+        .program-meta i {
+            margin-right: 5px;
+            color: #6a11cb;
+        }
+
+        .program-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .program-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6a11cb;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #6a11cb;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: #2575fc;
+            transform: translateY(-3px);
+        }
+
+        /* Vocal Album Section */
+        .vocal-album {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+
+        .album-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .album-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .album-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .album-details {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .album-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+
+        .album-description {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .album-tracks {
+            margin-bottom: 30px;
+        }
+
+        .track {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .track:last-child {
+            border-bottom: none;
+        }
+
+        .album-price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #ffcc00;
+        }
+
+        .album-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-album {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #ffcc00;
+            color: #333;
+        }
+
+        .btn-primary:hover {
+            background: #ffd633;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #333;
+            transform: translateY(-3px);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .testimonial-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .testimonial-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            text-align: right;
+            color: #6a11cb;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+            background: #f0f4ff;
+        }
+
+        .cta h2 {
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-light {
+            background-color: white;
+            color: #6a11cb;
+            border: 2px solid #6a11cb;
+        }
+
+        .btn-light:hover {
+            background-color: #f0f4ff;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #ccc;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 200px;
+                width: 50%;
+                background-color: #6a11cb;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s ease;
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .program-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .program-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .album-container {
+                flex-direction: column;
+            }
+
+            .album-buttons {
+                flex-direction: column;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .program-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .album-title {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Efoy<span>Vocal</span></div>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="course.html">Courses</a></li>
+                    <li><a href="programs.html" class="active">Programs</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Programs</h1>
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li>Programs</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs">
+        <div class="container">
+            <!-- Vocal Coaching -->
+            <div class="program-category">
+                <div class="program-header">
+                    <div class="program-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h2>Vocal Coaching</h2>
+                </div>
+                <div class="program-cards">
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1510915361894-82b3a06902ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                            <span class="program-level">Beginner</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Foundational Vocal Techniques</h3>
+                            <div class="program-meta">
+                                <div><i class="far fa-clock"></i> 12 weeks</div>
+                                <div><i class="fas fa-user-friends"></i> Group & Individual</div>
+                            </div>
+                            <p>Build a strong foundation with proper breathing techniques, pitch control, and vocal exercises.</p>
+                            <div class="program-price">$299</div>
+                            <a href="#" class="btn">Enroll Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1507838153414-b4b713384a76?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                            <span class="program-level">Advanced</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Advanced Performance Coaching</h3>
+                            <div class="program-meta">
+                                <div><i class="far fa-clock"></i> 16 weeks</div>
+                                <div><i class="fas fa-user-friends"></i> One-on-One</div>
+                            </div>
+                            <p>Refine your technique, expand your range, and develop your unique artistic expression.</p>
+                            <div class="program-price">$499</div>
+                            <a href="#" class="btn">Enroll Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                            <span class="program-level">All Levels</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Vocal Health & Maintenance</h3>
+                            <div class="program-meta">
+                                <div><i class="far fa-clock"></i> 6 weeks</div>
+                                <div><i class="fas fa-user-friends"></i> Group Classes</div>
+                            </div>
+                            <p>Learn how to properly care for your voice and prevent strain or damage to your vocal cords.</p>
+                            <div class="program-price">$199</div>
+                            <a href="#" class="btn">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Instrument Training -->
+            <div class="program-category">
+                <div class="program-header">
+                    <div class="program-icon">
+                        <i class="fas fa-guitar"></i>
+                    </div>
+                    <h2>Instrument Training</h2>
+                </div>
+                <div class="program-cards">
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                            <span class="program-level">Beginner</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Piano Fundamentals</h3>
+                            <div class="program-meta">
+                                <div><i class="far fa-clock"></i> 10 weeks</div>
+                                <div><i class="fas fa-user-friends"></i> Group & Individual</div>
+                            </div>
+                            <p>Learn piano basics, reading sheet music, and playing simple melodies and chords.</p>
+                            <div class="program-price">$279</div>
+                            <a href="#" class="btn">Enroll Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1558098329-a11cff621064?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                            <span class="program-level">Intermediate</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Guitar Techniques</h3>
+                            <div class="program-meta">
+                                <div><i class="far fa-clock"></i> 14 weeks</div>
+                                <div><i class="fas fa-user-friends"></i> Group Classes</div>
+                            </div>
+                            <p>Master chord progressions, fingerpicking patterns, and popular guitar techniques.</p>
+                            <div class="program-price">$349</div>
+                            <a href="#" class="btn">Enroll Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                            <span class="program-level">All Levels</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Drumming Fundamentals</h3>
+                            <div class="program-meta">
+                                <div><i class="far fa-clock"></i> 12 weeks</div>
+                                <div><i class="fas fa-user-friends"></i> Individual</div>
+                            </div>
+                            <p>Develop rhythm, coordination, and technique on the drum set across various styles.</p>
+                            <div class="program-price">$329</div>
+                            <a href="#" class="btn">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Online Classes -->
+            <div class="program-category">
+                <div class="program-header">
+                    <div class="program-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h2>Online Classes</h2>
+                </div>
+                <div class="program-cards">
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1589652717521-10c0d092dea9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                            <span class="program-level">All Levels</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Live Online Vocal Lessons</h3>
+                            <div class="program-meta">
+                                <div><i class="far fa-clock"></i> Flexible</div>
+                                <div><i class="fas fa-user-friends"></i> One-on-One</div>
+                            </div>
+                            <p>Personalized vocal training from the comfort of your home with live feedback from instructors.</p>
+                            <div class="program-price">From $45/session</div>
+                            <a href="#" class="btn">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                            <span class="program-level">Self-Paced</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Video Course Library</h3>
+                            <div class="program-meta">
+                                <div><i class="far fa-clock"></i> 50+ hours</div>
+                                <div><i class="fas fa-user-friends"></i> Self-Study</div>
+                            </div>
+                            <p>Access our entire library of pre-recorded lessons and practice at your own pace.</p>
+                            <div class="program-price">$199/year</div>
+                            <a href="#" class="btn">Subscribe Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                            <span class="program-level">Group</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Virtual Group Workshops</h3>
+                            <div class="program-meta">
+                                <div><i class="far fa-clock"></i> 8 weeks</div>
+                                <div><i class="fas fa-user-friends"></i> Small Groups</div>
+                            </div>
+                            <p>Join interactive group sessions focused on specific vocal techniques and performance skills.</p>
+                            <div class="program-price">$249</div>
+                            <a href="#" class="btn">Join Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vocal Album Section -->
+    <section class="vocal-album">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Vocal Album</h2>
+            <div class="album-container">
+                <div class="album-image">
+                    <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Finding My Voice Album Cover">
+                </div>
+                <div class="album-details">
+                    <h3 class="album-title">Finding My Voice</h3>
+                    <p class="album-description">Experience the journey of vocal transformation through this inspiring album featuring performances by our advanced students and instructors. Each track showcases the progress and artistry developed through our programs.</p>
+                    
+                    <div class="album-tracks">
+                        <div class="track">
+                            <span>1. Awakening</span>
+                            <span>3:45</span>
+                        </div>
+                        <div class="track">
+                            <span>2. First Notes</span>
+                            <span>4:20</span>
+                        </div>
+                        <div class="track">
+                            <span>3. Harmony Within</span>
+                            <span>5:12</span>
+                        </div>
+                        <div class="track">
+                            <span>4. Vocal Expansion</span>
+                            <span>4:08</span>
+                        </div>
+                        <div class="track">
+                            <span>5. Confident Voice</span>
+                            <span>4:35</span>
+                        </div>
+                    </div>
+                    
+                    <div class="album-price">$14.99</div>
+                    
+                    <div class="album-buttons">
+                        <a href="@bu22bu" class="btn-album btn-primary">Buy Now</a>
+                        <a href="#" class="btn-album btn-secondary">Preview Tracks</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The Vocal Coaching program completely transformed my singing. I went from being shy about my voice to performing confidently at local open mic nights!"</p>
+                    <p class="testimonial-author">- Sarah M.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The Online Classes fit perfectly into my busy schedule. I've improved so much with the flexible learning options and supportive instructors."</p>
+                    <p class="testimonial-author">- James K.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"I never thought I could learn piano at my age, but the Instrument Training program made it accessible and enjoyable. Now I play for my family every weekend!"</p>
+                    <p class="testimonial-author">- Robert T.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2 class="section-title">Ready to Find Your Voice?</h2>
+            <p>Join hundreds of students who have transformed their musical abilities with our programs</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn">Book a Free Trial Lesson</a>
+                <a href="#" class="btn btn-light">Contact Us for More Info</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Efoy Vocal</h3>
+                    <p>Professional vocal and musical training for all ages and skill levels.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Music Street, Melody City</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@elsyvocal.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="programs.html">Programs</a></p>
+                    <p><a href="pricing.html">Pricing</a></p>
+                    <p><a href="contact.html">Contact</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Efoy Vocal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
